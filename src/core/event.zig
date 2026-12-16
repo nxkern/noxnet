@@ -2,7 +2,7 @@ const std = @import("std");
 
 pub const Event = struct {
     timestamp: u64,
-    seq: u64,
+    seq: u64 = undefined,
     context: ?*anyopaque,
     action: *const fn (?*anyopaque) void,
 
