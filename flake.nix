@@ -28,7 +28,7 @@
           inherit packages;
           shellHook = ''
             lefthook install
-            echo -e "\033[1;32m✔ noxnet environment active.\033"
+            echo -e "\033[1;32m✔ noxnet environment active.\033[0m"
           '';
         };
       }

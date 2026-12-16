@@ -12,10 +12,12 @@ pub const Clock = struct {
     }
 
     pub fn advanceTo(self: *Self, timestamp: u64) errors!void {
-        if (timestamp < self.current_time) {
-            return errors.TimeMovedBackward;
-        }
+        try validate(self, timestamp);
         self.current_time = timestamp;
+    }
+    pub fn validate(self: *const Self, timestamp: u64) errors!void {
+        if (timestamp < self.current_time) return errors.TimeMovedBackward;
+        return;
     }
 };
 
