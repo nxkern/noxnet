@@ -27,3 +27,4 @@ pre-commit:
     - run: |
         echo "test passed, running fmt..."
         zig fmt .
+      stage_fixed: true
