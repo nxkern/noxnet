@@ -2,6 +2,8 @@ const std = @import("std");
 const Task = @import("event.zig");
 const clk = @import("clock.zig");
 
+const errors = error{QueueFull};
+
 pub const EventQueue = struct {
     buf: [10]Task.Event = undefined,
     len: usize = 0,
@@ -11,7 +13,7 @@ pub const EventQueue = struct {
     const Self = @This();
 
     pub fn push(self: *Self, timestamp: u64, ctx: ?*anyopaque, action: *const fn (?*anyopaque) void) !void {
-        if (self.len >= 10) return;
+        if (self.len >= 10) return errors.QueueFull;
 
         const item = Task.Event{ .timestamp = timestamp, .seq = self.next_seq, .context = ctx, .action = action };
 
