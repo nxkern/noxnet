@@ -44,7 +44,7 @@ pub const EventQueue = struct {
     }
 };
 
-test "pushed list" {
+test "pushed_list" {
     const Ctx = struct {
         ok: bool = false,
         num: u1,
@@ -85,7 +85,7 @@ test "pushed list" {
     try std.testing.expectEqualSlices(Task.Event, expected[0..], order.buf[0..order.len]);
 }
 
-test "pop items" {
+test "pop_items" {
     const Ctx = struct {
         ok: bool = false,
         num1: u1,
@@ -132,7 +132,7 @@ test "pop items" {
     }
 }
 
-test "failed push" {
+test "failed_push" {
     const Ctx = struct {
         queue: *EventQueue,
         create: bool = false,

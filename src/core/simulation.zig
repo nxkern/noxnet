@@ -37,7 +37,7 @@ test "testing_simulation" {
         arr: [3]u64 = undefined,
     };
 
-    var ctx1: ctx = .{.simulations = &simulation};
+    var ctx1: ctx = .{ .simulations = &simulation };
 
     const action = struct {
         fn action1(ctxs: ?*anyopaque) void {
@@ -59,7 +59,7 @@ test "testing_simulation" {
     try simulation.run();
 
     try std.testing.expectEqual(3, ctx1.counter);
-    const expected = [3]u64{10, 20, 30};
+    const expected = [3]u64{ 10, 20, 30 };
     try std.testing.expectEqual(expected, ctx1.arr);
     try std.testing.expectEqual(30, simulation.queue.clock.now());
     try std.testing.expectEqual(0, simulation.queue.len);
