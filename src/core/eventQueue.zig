@@ -162,7 +162,11 @@ test "failed_push" {
     try order.push(150, &ctx1, task.create);
     try order.push(151, &ctx1, task.execute);
 
+    const len_before = order.len;
+    const next_seq_before = order.next_seq;
     try std.testing.expectError(error.TimeMovedBackward, order.push(149, &ctx1, task.execute));
+    try std.testing.expectEqual(len_before, order.len);
+    try std.testing.expectEqual(next_seq_before, order.next_seq);
 
     order.buf[0].run();
 
@@ -174,4 +178,5 @@ test "failed_push" {
     for (order.buf[0..order.len]) |item| {
         try std.testing.expect(item.timestamp != 149);
     }
+    try std.testing.expectEqual(next_seq_before, order.next_seq);
 }
