@@ -4,7 +4,7 @@ const Io = std.Io;
 
 pub const fileClock = @import("core/clock.zig");
 pub const fileEvent = @import("core/event.zig");
-pub const fileEventQueue = @import("core/EventQueue.zig");
+pub const fileEventQueue = @import("core/eventQueue.zig");
 
 test {
     std.testing.refAllDecls(@This());
